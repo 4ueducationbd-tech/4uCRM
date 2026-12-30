@@ -1,0 +1,426 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "4U Education user profile (owner, counselor, or student) stored under /users/{userId}. Accessed via Firebase Client SDK with strict RBAC Firestore security rules.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "counselor", "student"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "bn"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "LeadRecord": {
+      "title": "LeadRecord",
+      "description": "Student admissions eligibility & 7-stage CRM lead record stored under /leads/{leadId}. Preserves all 7 stages and 4 statuses.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tenant_id": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "owner_email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "full_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 25
+        },
+        "alt_phone": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "nationality": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "passport_masked": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "contact_method": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "target_country": {
+          "type": "string",
+          "enum": ["Malaysia"]
+        },
+        "degree_level": {
+          "type": "string",
+          "enum": ["Foundation", "Diploma", "Bachelor", "Master", "PhD"]
+        },
+        "highest_qualification": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "fields_of_study": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gpa": {
+          "type": "number"
+        },
+        "gpa_scale": {
+          "type": "string",
+          "enum": ["5.0", "4.0"]
+        },
+        "english_status": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "budget_usd": {
+          "type": "number"
+        },
+        "target_intake": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "intake_months": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "intake_year": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "study_gap": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "preferred_field": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "counseling_mode": {
+          "type": "string",
+          "enum": ["Khulna Office Visit", "Online WhatsApp Consultation"]
+        },
+        "preferred_language": {
+          "type": "string",
+          "enum": ["en", "bn"]
+        },
+        "utm_source": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "utm_campaign": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "source_detail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "score": {
+          "type": "number"
+        },
+        "score_breakdown": {
+          "type": "object"
+        },
+        "temperature": {
+          "type": "string",
+          "enum": ["Hot", "Warm", "Cold"]
+        },
+        "lead_stage": {
+          "type": "string",
+          "enum": [
+            "New Application",
+            "File Submitted",
+            "LOE Released / Offer Letter",
+            "Visa Submission",
+            "SEV (Single Entry Visa) Submission",
+            "Flight Booking",
+            "Fly to MY"
+          ]
+        },
+        "lead_status": {
+          "type": "string",
+          "enum": ["Ongoing process", "Fly", "Lost", "Need Followup"]
+        },
+        "lost_reason": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "recommended_universities": {
+          "type": "array"
+        },
+        "assignedTo": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "assignedToName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "nextFollowUpAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "aiSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "extra": {
+          "type": "object"
+        },
+        "created_by": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "full_name",
+        "whatsapp",
+        "target_country",
+        "degree_level",
+        "gpa",
+        "gpa_scale",
+        "english_status",
+        "budget_usd",
+        "target_intake",
+        "preferred_field",
+        "counseling_mode",
+        "preferred_language",
+        "source",
+        "score",
+        "temperature",
+        "lead_stage",
+        "lead_status",
+        "recommended_universities",
+        "assignedTo",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "LeadPii": {
+      "title": "LeadPii",
+      "description": "Isolated sensitive PII record (raw passport number) stored under /leads/{leadId}/private/pii. Readable and writable ONLY by Owner or the lead's specifically assigned Counselor.",
+      "type": "object",
+      "properties": {
+        "leadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passport_no": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["leadId", "passport_no", "updatedAt", "updatedBy"]
+    },
+    "LeadActivity": {
+      "title": "LeadActivity",
+      "description": "Staff-only immutable CRM counselor interaction log (call, whatsapp, note, stage_change, assignment) stored under /leads/{leadId}/activities/{activityId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["call", "whatsapp", "note", "stage_change", "assignment"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "byUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "byName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "leadId", "type", "text", "byUid", "createdAt"]
+    },
+    "WhatsAppMessageRecord": {
+      "title": "WhatsAppMessageRecord",
+      "description": "Multi-counselor WhatsApp conversation log stored under /whatsapp_messages/{messageId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "sender": { "type": "string", "enum": ["student", "counselor"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "counselorUid": { "type": "string", "maxLength": 128 },
+        "counselorName": { "type": "string", "maxLength": 100 },
+        "byUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deliveryStatus": { "type": "string", "enum": ["received", "sent", "delivered", "simulated"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "leadId", "phone", "sender", "body", "counselorUid", "byUid", "deliveryStatus", "timestamp"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security audit trail for exports, imports, deletes, and role updates under /auditLogs/{logId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "byUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "byEmail": { "type": "string", "maxLength": 150 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "byUid", "targetId", "createdAt"]
+    },
+    "SettingsDoc": {
+      "title": "SettingsDoc",
+      "description": "CRM configuration & sheet sync preferences under /settings/{settingId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Admin allowlist marker keyed by UID under /admins/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["owner", "counselor"] }
+      },
+      "required": ["uid", "role"]
+    },
+    "PublicCatalogItem": {
+      "title": "PublicCatalogItem",
+      "description": "Public read-only catalog item for universities, programs, blog posts, and faqs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id"]
+    }
+  },
+  "firestore": {
+    "/universities/{universityId}": {
+      "schema": { "$ref": "#/entities/PublicCatalogItem" },
+      "description": "PUBLIC zone: Partner university profiles (client read-only)."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/PublicCatalogItem" },
+      "description": "PUBLIC zone: Malaysian university degree programs (client read-only)."
+    },
+    "/blog/{postId}": {
+      "schema": { "$ref": "#/entities/PublicCatalogItem" },
+      "description": "PUBLIC zone: Admissions guides and blog articles (client read-only)."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/PublicCatalogItem" },
+      "description": "PUBLIC zone: Frequently asked questions (client read-only)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "RBAC user profiles (owner, counselor, student). Strict PII isolation: own profile or Owner."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Owner-managed admin allowlist markers."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/LeadRecord" },
+      "description": "Student admissions leads & 7-stage pipeline records. Owner sees all; Counselors see assigned/unassigned; Students see only their own."
+    },
+    "/leads/{leadId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/LeadPii" },
+      "description": "Isolated sensitive PII subcollection (docId == 'pii') storing raw passport_no. Accessible ONLY by Owner or the lead's assigned Counselor."
+    },
+    "/leads/{leadId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/LeadActivity" },
+      "description": "Staff-only immutable counselor activity timeline linked to parent lead via Master Gate."
+    },
+    "/whatsapp_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/WhatsAppMessageRecord" },
+      "description": "Immutable per-counselor isolated WhatsApp chat messages visible to Owner and the owning Counselor only."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SettingsDoc" },
+      "description": "Owner-writable CRM configuration settings."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable Owner-readable audit trail."
+    }
+  }
+}

@@ -1,0 +1,114 @@
+rules_version = '2';
+
+// Stage 7 — Locked Client Security Rules for 4uCMS (test-project-5ddf0, asia-south1).
+// All private CRM collections, multi-country leads (Malaysia, UK, Europe, Canada,
+// Australia, Norway, Hungary, South Korea, USA, India, Romania, Turkey, Cyprus),
+// user statuses (including 'suspended'), passports, activities, WhatsApp threads,
+// whisper notes, viewing locks, sync metadata, and audit logs are accessed strictly
+// through the authenticated Express backend (firebase-admin with checkRevoked: true).
+//
+// Supported server-enforced schema values:
+// - Destination countries: Malaysia, UK, Europe, Canada, Australia, Norway,
+//   Hungary, South Korea, USA, India, Romania, Turkey, Cyprus (or custom sheet value).
+// - User statuses: active, pending, approved, rejected, suspended.
+// - Lead stages: New Application, File Submitted, LOE Released / Offer Letter,
+//   Visa Submission, SEV (Single Entry Visa) Submission, Flight Booking, Fly to MY.
+// - Lead statuses: Ongoing process, Fly, Lost, Need Followup.
+//
+// DO NOT auto-deploy from AI Studio. Publish manually when ready.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net for every unmapped path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // ZONE 1: PUBLIC CATALOG COLLECTIONS (Read-only for clients)
+    // =========================================================================
+    match /universities/{universityId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /programs/{programId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /blog/{postId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /faqs/{faqId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    // =========================================================================
+    // ZONE 2: PRIVATE CRM, RBAC & SYSTEM COLLECTIONS (Strict client deny-all)
+    // Accessed exclusively via Express /api/* routes using firebase-admin.
+    // =========================================================================
+    match /test/connection {
+      allow read, write: if false;
+    }
+
+    match /admins/{userId} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      allow read, write: if false;
+    }
+
+    match /agents/{agentId} {
+      allow read, write: if false;
+
+      match /{subPath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    match /leads/{leadId} {
+      allow read, write: if false;
+
+      match /private/{docId} {
+        allow read, write: if false;
+      }
+
+      match /activities/{activityId} {
+        allow read, write: if false;
+      }
+
+      match /{subPath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    match /whatsapp_messages/{messageId} {
+      allow read, write: if false;
+    }
+
+    match /whatsapp_locks/{leadId} {
+      allow read, write: if false;
+    }
+
+    match /settings/{settingId} {
+      allow read, write: if false;
+    }
+
+    match /system_meta/{metaId} {
+      allow read, write: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read, write: if false;
+    }
+
+    match /counters/{counterId} {
+      allow read, write: if false;
+    }
+  }
+}

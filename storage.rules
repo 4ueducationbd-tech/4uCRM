@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Stage 7 — Strict deny-all for all client SDK Storage access.
+// Agent KYC documents (NID, trade license) live in the private KYC_BUCKET
+// and are accessed ONLY by the Express backend via firebase-admin signed URLs.
+// DO NOT auto-deploy from AI Studio. Publish manually when ready.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

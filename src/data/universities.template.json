@@ -1,0 +1,79 @@
+{
+  "_instructions": "Template for adding verified Turkey and Cyprus partner universities into src/data/universities.ts (COUNTRY_DIRECTORY). Copy each verified object into the matching country array. Do NOT invent tuition fees, scholarship percentages, or 'MOI' labels.",
+  "Turkey": [
+    {
+      "id": "tr-example-university-slug",
+      "country": "Turkey",
+      "featuredOrder": 1,
+      "isTodo": true,
+      "todoNote": "Replace with official verified details from the university agreement before setting isTodo to false.",
+      "name": "[OFFICIAL UNIVERSITY NAME]",
+      "shortName": "[SHORT NAME] · [CITY]",
+      "city": "[CITY, e.g. Istanbul / Ankara]",
+      "ranking": "[FOCUS AREA, e.g. Engineering, Medicine & Business]",
+      "availableProgramsCount": 0,
+      "tuitionMinUsd": 0,
+      "tuitionMaxUsd": 0,
+      "tuitionRange": "",
+      "minGpa4": 0,
+      "minGpa5": 0,
+      "minIelts": 0,
+      "acceptsMoi": false,
+      "englishRequirement": "IELTS Equivalent",
+      "levels": ["Bachelor", "Master"],
+      "programs": [
+        "[PROGRAM 1 - official title]",
+        "[PROGRAM 2 - official title]"
+      ],
+      "scholarship": "",
+      "intakeMonths": "[e.g. February, September]",
+      "image": "/src/assets/images/hero_malaysia_campus_1796720559421.jpg",
+      "highlightsEn": [
+        "[Highlight 1 verified by admissions desk]",
+        "[Highlight 2 verified by admissions desk]"
+      ],
+      "highlightsBn": [
+        "[যাচাইকৃত তথ্য ১]",
+        "[যাচাইকৃত তথ্য ২]"
+      ]
+    }
+  ],
+  "Cyprus": [
+    {
+      "id": "cy-example-university-slug",
+      "country": "Cyprus",
+      "featuredOrder": 1,
+      "isTodo": true,
+      "todoNote": "Replace with official verified details from the university agreement before setting isTodo to false.",
+      "name": "[OFFICIAL UNIVERSITY NAME]",
+      "shortName": "[SHORT NAME] · [CITY]",
+      "city": "[CITY, e.g. Nicosia / Famagusta / Girne]",
+      "ranking": "[FOCUS AREA, e.g. Hospitality, Computer Science & Business]",
+      "availableProgramsCount": 0,
+      "tuitionMinUsd": 0,
+      "tuitionMaxUsd": 0,
+      "tuitionRange": "",
+      "minGpa4": 0,
+      "minGpa5": 0,
+      "minIelts": 0,
+      "acceptsMoi": false,
+      "englishRequirement": "IELTS Equivalent",
+      "levels": ["Foundation", "Bachelor", "Master"],
+      "programs": [
+        "[PROGRAM 1 - official title]",
+        "[PROGRAM 2 - official title]"
+      ],
+      "scholarship": "",
+      "intakeMonths": "[e.g. February, September]",
+      "image": "/src/assets/images/hero_malaysia_campus_1796720559421.jpg",
+      "highlightsEn": [
+        "[Highlight 1 verified by admissions desk]",
+        "[Highlight 2 verified by admissions desk]"
+      ],
+      "highlightsBn": [
+        "[যাচাইকৃত তথ্য ১]",
+        "[যাচাইকৃত তথ্য ২]"
+      ]
+    }
+  ]
+}
